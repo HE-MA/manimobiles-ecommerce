@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mani Mobiles | Admin Access</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #fdfdfd; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: 'Inter', sans-serif; }
+        .login-card { background: white; padding: 50px; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.05); width: 100%; max-width: 380px; text-align: center; border: 1px solid #eee; }
+        .login-card h2 { color: #1a1a1a; letter-spacing: -1px; margin-bottom: 30px; font-size: 1.8rem; }
+        .login-card h2 span { color: #bfa34b; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; font-size: 0.75rem; font-weight: 700; color: #bfa34b; margin-bottom: 8px; letter-spacing: 1px; }
+        .form-group input { width: 100%; padding: 15px; border: 1.5px solid #f0f0f0; border-radius: 12px; box-sizing: border-box; outline: none; transition: 0.3s; background: #fafafa; }
+        .form-group input:focus { border-color: #bfa34b; background: #fff; }
+        .btn-auth { width: 100%; background: #000; color: #bfa34b; border: none; padding: 18px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .btn-auth:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>MANI <span>ADMIN</span></h2>
+    <div class="form-group">
+        <label>EMAIL ADDRESS</label>
+        <input type="email" id="admEmail" placeholder="manimobiles2625@gmail.com">
+    </div>
+    <div class="form-group">
+        <label>SECURITY KEY</label>
+        <input type="password" id="admPass" placeholder="••••••••">
+    </div>
+    <button class="btn-auth" id="loginBtn" onclick="handleAdminEntry()">SECURE LOGIN</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+
+<script>
+   const firebaseConfig = {
+  apiKey: "AIzaSyB9vxN9oZJVWuuHC_oDjgAdSkq4s7Gxl5w",
+  authDomain: "mani-mobiles-store.firebaseapp.com",
+  projectId: "mani-mobiles-store",
+  storageBucket: "mani-mobiles-store.firebasestorage.app",
+  messagingSenderId: "55428798931",
+  appId: "1:55428798931:web:88047d2d8797e9b9897726",
+  measurementId: "G-6JKXG5EBEB"
+};
+
+    if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+    }
+
+    async function handleAdminEntry() {
+    const email = document.getElementById('admEmail').value.trim();
+    const pass = document.getElementById('admPass').value.trim();
+
+    if (email !== "manimobiles2625@gmail.com") return alert("Unauthorized");
+
+    try {
+        // 1. THIS IS THE FIX: Tell Firebase to keep you logged in permanently on this browser
+        await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+        
+        // 2. Now sign in
+        await firebase.auth().signInWithEmailAndPassword(email, pass);
+        
+        window.location.href = 'admin-dashboard.html';
+    } catch (error) {
+        alert("Login Error: " + error.message);
+    }
+}
+</script>
+</body>
+</html>

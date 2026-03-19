@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="O2NzpaV9jmn40W8MErC8vJgU9GRkpjAAxvnJvlrn4cM" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    
+    <title>Mani Mobiles | Premium Smartphone Store</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="running-announcement-bar">
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+            </div>
+            <button class="close-running-bar" onclick="this.parentElement.parentElement.style.display='none'">&times;</button>
+        </div>
+    </div>
+
+    <div id="welcomeOverlay" class="welcome-overlay">
+        <div class="welcome-card">
+            <div class="gold-seal">
+                <i class="fas fa-crown"></i>
+            </div>
+            <h1 class="welcome-title">Welcome to the <br><span>Exclusive Circle</span></h1>
+            <p class="welcome-text">Your Mani Mobiles membership is now active. Explore our flagship collection and curated luxury services.</p>
+            <button class="btn-start-shopping" onclick="closeWelcomeOverlay()">DISCOVER NOW</button>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="top-bar">
+            <div class="header-container">
+                <div class="logo-group">
+                    <a href="index.html">
+                        <img src="assets/images/logo.png" alt="MM Logo" class="brand-logo">
+                    </a>
+                    <span class="brand-name">Mani&nbsp; <span class="gold-text">Mobiles</span></span>
+                </div>
+                <div class="search-wrapper">
+                    <input type="text" id="globalSearchInput" placeholder="Search for the latest smartphones..." onkeyup="maniMobilesSearch()">
+                    <button><i class="fas fa-search"></i></button>
+                    <div id="searchDropdown" class="search-results-dropdown"></div>
+                </div>
+
+                <div class="action-icons">
+                    <div id="auth-header-action">
+                        <a href="login.html" class="icon-link"><i class="far fa-user"></i></a>
+                    </div>
+                    
+                    <a href="wishlist.html" class="icon-link wishlist-btn">
+                        <i class="fa-regular fa-heart"></i>
+                        <span class="badge" id="wishlist-count">0</span> 
+                    </a>
+                    
+                    <a href="cart.html" class="icon-link cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cart-count">0</span> 
+                    </a>
+                    <div id="authModal" class="auth-modal-overlay" style="display: none;">
+                        <div class="auth-modal-card">
+                            <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+                            <div class="modal-icon"><i class="fas fa-user-lock"></i></div>
+                            <h2>Member Access Required</h2>
+                            <p>To curate your luxury collection and manage your bag, please sign in to your Mani Mobiles account.</p>
+                            <div class="auth-modal-btns">
+                                <a href="login.html" class="btn-login-now">SIGN IN</a>
+                                <a href="signup.html" class="btn-signup-now">CREATE ACCOUNT</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navigation-menu">
+            <a href="index.html" class="active">Home</a>
+            <a href="collections.html">Collections</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
+<section class="hero-carousel">
+    <div class="slide active">
+        <div class="banner-img-container">
+            <img src="assets/images/iphonebanner.png" alt="iPhone 15 Pro">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="banner-img-container">
+            <img src="assets/images/samsungbanner.jpeg" alt="Samsung S24">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="banner-img-container">
+            <img src="assets/images/vivobanner.png" alt="Vivo V30">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="banner-img-container">
+            <img src="assets/images/pocobanner.png" alt="Oppo Reno">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="banner-img-container">
+            <img src="assets/images/redmibanner.png" alt="Redmi Note">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="banner-img-container">
+            <img src="assets/images/realmebanner.png" alt="Realme 12">
+        </div>
+    </div>
+
+    <div class="hero-center-cta">
+        <a href="collections.html" class="btn-main-cta">
+            View Collections <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <button class="prev-btn" aria-label="Previous Slide">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button class="next-btn" aria-label="Next Slide">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <div class="dots-container">
+        <span class="dot active" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
+        <span class="dot" onclick="currentSlide(5)"></span>
+    </div>
+</section>
+
+<section class="service-bar">
+    <div class="container bar-flex">
+        <div class="service-item">
+            <i class="fa-solid fa-truck-fast"></i>
+            <div>
+                <h4>Free Delivery</h4>
+                <p>Fast home delivery in Salem</p>
+            </div>
+        </div>
+        <div class="service-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+                <h4>Official Warranty</h4>
+                <p>100% Original Products</p>
+            </div>
+        </div>
+        <div class="service-item">
+            <i class="fa-solid fa-rotate"></i>
+            <div>
+                <h4>Easy Exchange</h4>
+                <p>Best value for old phones</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="premium-slider-section">
+    <div class="container">
+        <div class="slider-header">
+            <h2 class="slider-title">AUTHORISED <span class="gold-text">PARTNERS</span></h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="brand-scroll-container" id="brandSlider">
+            <a href="brand-samsung.html" class="brand-item">
+                <div class="logo-box"><img src="https://cdn-icons-png.flaticon.com/512/5969/5969116.png" alt="Samsung"></div>
+                <span class="brand-label">Samsung</span>
+            </a>
+            <a href="brand-oppo.html" class="brand-item">
+                <div class="logo-box"><img src="https://cdn-icons-png.flaticon.com/512/882/882745.png" alt="Oppo"></div>
+                <span class="brand-label">Oppo</span>
+            </a>
+            <a href="brand-apple.html" class="brand-item">
+                <div class="logo-box"><img src="https://cdn-icons-png.flaticon.com/512/882/882704.png" alt="iPhone"></div>
+                <span class="brand-label">Apple</span>
+            </a>
+            <a href="brand-redmi.html" class="brand-item">
+                <div class="logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" alt="Redmi"></div>
+                <span class="brand-label">Redmi</span>
+            </a>
+            <a href="brand-vivo.html" class="brand-item">
+                <div class="logo-box"><img src="assets/images/vivo.jpg" alt="Vivo"></div>
+                <span class="brand-label">Vivo</span>
+            </a>
+            <a href="brand-realme.html" class="brand-item">
+                <div class="logo-box"><img src="assets/images/real.png" alt="Realme"></div>
+                <span class="brand-label">Realme</span>
+            </a>
+            <a href="brand-oneplus.html" class="brand-item">
+                <div class="logo-box"><img src="assets/images/onepluslogo.webp" alt="OnePlus"></div>
+                <span class="brand-label">OnePlus</span>
+            </a>
+            <a href="brand-poco.html" class="brand-item">
+                <div class="logo-box"><img src="assets/images/pocologo.webp" alt="Poco"></div>
+                <span class="brand-label">Poco</span>
+            </a>
+            <a href="brand-moto.html" class="brand-item">
+                <div class="logo-box"><img src="assets/images/motologo.jpg" alt="Moto"></div>
+                <span class="brand-label">Motorola</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="trending-slider-section">
+    <div class="container">
+        <div class="trending-header">
+            <h2 class="trending-title">TRENDING <span class="gold-text">COLLECTIONS</span></h2>
+            <p class="trending-subtitle">Top picks from Mani Mobiles official collections</p>
+        </div>
+
+        <div class="trending-wrapper">
+            <div class="trending-track" id="trendSlider">
+                
+                <div class="trend-card">
+                    <button class="wishlist-heart-btn" 
+                            data-id="apple-17-256" data-name="iPhone 17 (256GB)" 
+                            data-price="₹89,900" data-img="assets/images/iphone17(256).png"
+                            onclick="handleWishlist(this, event)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <a href="product-apple-17.html" class="trend-link">
+                        <div class="trend-img"><img src="assets/images/iphone17(256).png" alt="iPhone 17"></div>
+                        <div class="trend-info">
+                            <span class="brand-tag">Apple</span>
+                            <h3>iPhone 17 (256GB)</h3>
+                            <p class="trend-price">₹89,900</p>
+                            <span class="btn-shop-small">View Details</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="trend-card">
+                    <button class="wishlist-heart-btn" 
+                            data-id="samsung-a56-256" data-name="Galaxy A56" 
+                            data-price="₹45,999" data-img="assets/images/samsunga56(8,256).webp"
+                            onclick="handleWishlist(this, event)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <a href="product-samsung-a56-8-256.html" class="trend-link">
+                        <div class="trend-img"><img src="assets/images/samsunga56(8,256).webp" alt="Galaxy A56"></div>
+                        <div class="trend-info">
+                            <span class="brand-tag">Samsung</span>
+                            <h3>Galaxy A56 (8GB/256GB)</h3>
+                            <p class="trend-price">₹45,999</p>
+                            <span class="btn-shop-small">View Details</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="trend-card">
+                    <button class="wishlist-heart-btn" 
+                            data-id="vivo-t4pro-256" data-name="Vivo T4pro" 
+                            data-price="₹32,999" data-img="assets/images/vivoT4pro(12,256).png"
+                            onclick="handleWishlist(this, event)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <a href="product-vivo-t4pro.html" class="trend-link">
+                        <div class="trend-img"><img src="assets/images/vivoT4pro(12,256).png" alt="Vivo T4pro"></div>
+                        <div class="trend-info">
+                            <span class="brand-tag">Vivo</span>
+                            <h3>Vivo T4pro (12GB/256GB)</h3>
+                            <p class="trend-price">₹32,999</p>
+                            <span class="btn-shop-small">View Details</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="trend-card">
+                    <button class="wishlist-heart-btn" 
+                            data-id="realme-16pro-256" data-name="Realme 16pro" 
+                            data-price="₹32,999" data-img="assets/images/realme16pro(12,256).png"
+                            onclick="handleWishlist(this, event)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <a href="product-realme-16pro.html" class="trend-link">
+                        <div class="trend-img"><img src="assets/images/realme16pro(12,256).png" alt="Realme 16pro"></div>
+                        <div class="trend-info">
+                            <span class="brand-tag">Realme</span>
+                            <h3>Realme 16pro (12GB/256GB)</h3>
+                            <p class="trend-price">₹32,999</p>
+                            <span class="btn-shop-small">View Details</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="trend-card">
+                    <button class="wishlist-heart-btn" 
+                            data-id="oneplus-13s-256" data-name="OnePlus 13s" 
+                            data-price="₹52,999" data-img="assets/images/oneplus13s(12,256).png"
+                            onclick="handleWishlist(this, event)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <a href="product-oneplus-13s.html" class="trend-link">
+                        <div class="trend-img"><img src="assets/images/oneplus13s(12,256).png" alt="OnePlus 13s"></div>
+                        <div class="trend-info">
+                            <span class="brand-tag">OnePlus</span>
+                            <h3>1+ 13s (12GB/256GB)</h3>
+                            <p class="trend-price">₹52,999</p>
+                            <span class="btn-shop-small">View Details</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="trend-card">
+                    <button class="wishlist-heart-btn" 
+                            data-id="moto-edge60-256" data-name="Edge 60 Fusion" 
+                            data-price="₹33,999" data-img="assets/images/motoedge60(12,256).jpg"
+                            onclick="handleWishlist(this, event)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <a href="product-moto-edge60-12.html" class="trend-link">
+                        <div class="trend-img"><img src="assets/images/motoedge60(12,256).jpg" alt="Edge 60 Fusion"></div>
+                        <div class="trend-info">
+                            <span class="brand-tag">Motorola</span>
+                            <h3>Edge 60 Fusion (12GB/256GB)</h3>
+                            <p class="trend-price">₹33,999</p>
+                            <span class="btn-shop-small">View Details</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="trend-card">
+                    <button class="wishlist-heart-btn" 
+                            data-id="samsung-a36-256" data-name="Galaxy A36" 
+                            data-price="₹34,999" data-img="assets/images/samsungA36(8,256).webp"
+                            onclick="handleWishlist(this, event)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <a href="product-samsung-a36-8-256.html" class="trend-link">
+                        <div class="trend-img"><img src="assets/images/samsungA36(8,256).webp" alt="Galaxy A36"></div>
+                        <div class="trend-info">
+                            <span class="brand-tag">Samsung</span>
+                            <h3>Galaxy A36 (8GB/256GB)</h3>
+                            <p class="trend-price">₹34,999</p>
+                            <span class="btn-shop-small">View Details</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="trend-card">
+                    <button class="wishlist-heart-btn" 
+                            data-id="vivo-t4r-256" data-name="Vivo T4R" 
+                            data-price="₹27,999" data-img="assets/images/vivoT4R(12,256).png"
+                            onclick="handleWishlist(this, event)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <a href="product-vivo-t4r-12-256.html" class="trend-link">
+                        <div class="trend-img"><img src="assets/images/vivoT4R(12,256).png" alt="Vivo T4R"></div>
+                        <div class="trend-info">
+                            <span class="brand-tag">Vivo</span>
+                            <h3>Vivo T4R (12GB/256GB)</h3>
+                            <p class="trend-price">₹27,999</p>
+                            <span class="btn-shop-small">View Details</span>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="main-hero-banner">
+    <div class="banner-container">
+        <div class="banner-content">
+            <span class="banner-label">Limited Time Offers</span>
+            <h1 class="banner-main-title">The <span class="highlight-text">Ultimate</span> <br>Mobile World.</h1>
+            <p class="banner-description">Explore the latest from Apple, Samsung, Vivo, Oppo, and more. Premium tech, now within your reach.</p>
+            <div class="price-tag">
+                Starting from <span class="gold-price">₹10,999*</span>
+            </div>
+            <div class="banner-actions">
+                <a href="collections.html" class="btn-primary">Shop Collection</a>
+                <span class="offer-text">Up to 40% Off*</span>
+            </div>
+        </div>
+        <div class="banner-visual">
+            <div class="phone-stack">
+                <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=600" alt="iPhone" class="p-img p-1">
+                <img src="https://images.unsplash.com/photo-1678911820864-e2c567c655d7?q=80&w=600" alt="Samsung" class="p-img p-2">
+                <img src="https://images.unsplash.com/photo-1592890288564-76628a30a657?q=80&w=600" alt="Vivo/Oppo" class="p-img p-3">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="premium-services">
+    <div class="container">
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <h3>Expert Service</h3>
+                <p>Official service partner for all major brands.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-gift"></i>
+                <h3>Free Gifts</h3>
+                <p>Get premium accessories with every flagship purchase.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-percent"></i>
+                <h3>Best EMI</h3>
+                <p>0% Interest EMI available on major credit cards.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="premium-footer">
+    <div class="footer-grid-container">
+        <div class="footer-column brand-info">
+            <div class="footer-logo-wrap">
+                <img src="assets/images/logob.jpg" alt="Mani Mobiles">
+                <span class="brand-name">MANI MOBILES</span>
+            </div>
+            <p>Your premier destination for luxury mobile technology and world-class service.</p>
+            <div class="social-links-row">
+                <a href="#" class="social-icon-circle"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fas fa-map-marker-alt"></i></a>
+            </div>
+        </div>
+        <div class="footer-column">
+            <h4>INFORMATION</h4>
+            <ul>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="about.html" class="active">Delivery Info</a></li>
+                <li><a href="about.html" class="active">Privacy Policy</a></li>
+                <li><a href="about.html" class="active">Terms & Conditions</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Address Info</h4>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Address: #17, Municipality Vaniga Valagam, Dharmapuri - 636701.</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>Ph: +91 98426 77014, 70101 32033</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>Email: Manimobiles425@gmail.com</span>
+            </div>
+        </div>
+        <div class="payment-methods">
+            <span class="pay-label">SECURE PAYMENTS:</span>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI" class="pay-icon upi-white">
+        
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="pay-icon card-icon">
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-grid-container bottom-flex">
+            <p class="copyright-text">&copy; 2026 Mani Mobiles. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/script.js"></script>
+
+<a href="https://wa.me/919842677014?text=Hi%20Mani%20Mobiles" 
+   class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="float-tooltip">Chat with us</span>
+</a>
+
+</body>
+</html>

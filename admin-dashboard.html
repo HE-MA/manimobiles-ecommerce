@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>Mani Mobiles | Admin Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --gold: #bfa34b; 
+            --gold-dark: #a68b3a;
+            --bg: #f3f4f6; 
+            --card: #ffffff; 
+            --sidebar: #111827; 
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+        }
+
+        body { background: var(--bg); font-family: 'Inter', sans-serif; margin: 0; display: flex; color: var(--text-main); }
+        .sidebar { width: 280px; background: var(--sidebar); height: 100vh; color: white; padding: 40px 24px; position: fixed; box-shadow: 4px 0 10px rgba(0,0,0,0.1); }
+        .sidebar h2 { color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 50px; text-align: center; letter-spacing: 1px; }
+        .nav-link { padding: 14px 18px; display: flex; align-items: center; gap: 15px; cursor: pointer; border-radius: 12px; transition: all 0.3s ease; color: #9ca3af; margin-bottom: 8px; font-weight: 500; }
+        .nav-link:hover { background: rgba(255, 255, 255, 0.05); color: white; }
+        .nav-link.active { background: var(--gold); color: white; box-shadow: 0 4px 12px rgba(191, 163, 75, 0.3); }
+        .logout-btn { position: absolute; bottom: 40px; width: calc(100% - 48px); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+        .main-content { margin-left: 280px; width: calc(100% - 280px); padding: 50px; box-sizing: border-box; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+        header { margin-bottom: 40px; }
+        header h1 { font-size: 1.8rem; font-weight: 700; margin: 0; color: var(--sidebar); }
+        header p { color: var(--text-muted); margin: 5px 0 0; }
+        .card { background: var(--card); border-radius: 20px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 18px; background: #f9fafb; color: var(--text-muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border-bottom: 1px solid #edf2f7; }
+        td { padding: 18px; border-bottom: 1px solid #f3f4f6; font-size: 0.9rem; vertical-align: middle; }
+        
+        .price-text { color: var(--gold); font-weight: 700; }
+        .mani-admin-modal { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; z-index:9999; }
+        .modal-card { background: white; padding: 30px; border-radius: 20px; width: 750px; max-height: 90vh; overflow-y: auto; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group.full { grid-column: span 2; }
+        label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-main); margin-bottom: 8px; text-transform: uppercase; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1.5px solid #e5e7eb; border-radius: 10px; font-size: 0.9rem; box-sizing: border-box; }
+        .btn-gold { background: var(--gold); color: white; border: none; padding: 16px; border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%; display: flex; justify-content: center; gap: 10px; }
+        .btn-gold:hover { background: var(--gold-dark); transform: translateY(-2px); }
+        .dynamic-spec-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+        .btn-add-spec { background: #111827; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; margin-top: 10px; font-size: 0.8rem; }
+        .remove-spec { color: #e11d48; cursor: pointer; font-size: 1.2rem; }
+        .btn-manage { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 6px 12px; border-radius: 8px; cursor:pointer; font-weight:600; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .status-pill { padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; display: inline-flex; align-items: center; gap: 6px; }
+        .status-pill.in { background: #e6fffa; color: #047481; border: 1px solid #b2f5ea; }
+        .status-pill.in::before { content: ''; width: 6px; height: 6px; background: #38b2ac; border-radius: 50%; }
+
+        .status-pill.out { background-color: #FF0000 !important; color: #FFFFFF !important; display: inline-flex !important; padding: 6px 14px !important; border-radius: 50px !important; font-weight: 800 !important; box-shadow: 0 0 15px rgba(255, 0, 0, 0.8) !important; animation: maniFlash 1.5s infinite !important; border: 2px solid #fff !important; }
+
+        @keyframes maniFlash { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        #shippingTable { width: 100%; border-collapse: separate !important; border-spacing: 0 12px !important; margin-top: 20px; }
+        #shippingTable th { padding: 12px 20px; text-align: left; color: var(--text-muted); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+        #shippingTable td { padding: 20px; background: #ffffff; vertical-align: middle !important; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
+        #shippingTable td:first-child { border-left: 1px solid #f1f5f9; border-radius: 12px 0 0 12px; }
+        #shippingTable td:last-child { border-right: 1px solid #f1f5f9; border-radius: 0 12px 12px 0; }
+
+        .order-id { font-family: monospace; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; font-weight: 600; }
+        
+        /* FIXED DATE CSS */
+        .order-date { white-space: nowrap !important; font-weight: 700 !important; color: var(--sidebar) !important; background: #f1f5f9; padding: 8px 12px; border-radius: 8px; display: inline-block; min-width: 110px; text-align: center; }
+
+        .status-select { padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; border: 1px solid #e5e7eb; cursor: pointer; }
+        .status-processing { background-color: #fef3c7; color: #92400e; }
+        .status-shipped { background-color: #dbeafe; color: #1e40af; }
+        .status-delivered { background-color: #dcfce7; color: #166534; }
+
+        .item-list { font-size: 0.8rem; color: #4b5563; list-style: none; padding: 0; margin: 5px 0 0 0; }
+        .item-detail { background: #f8fafc; padding: 4px 8px; border-radius: 4px; margin-bottom: 2px; display: block; border-left: 3px solid var(--gold); }
+
+        .filter-bar { display: flex; gap: 20px; align-items: center; padding: 15px 25px !important; margin-bottom: 25px; background: #fff; border-radius: 15px; }
+        .filter-group { flex: 1; display: flex; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 15px; border-radius: 10px; gap: 10px; }
+        .filter-group i { color: var(--gold); }
+        .filter-group input { border: none !important; background: transparent !important; padding: 0 !important; font-size: 0.9rem; color: var(--text-main); width: 100%; outline: none; }
+
+        .btn-reset { background: var(--sidebar); color: white; border: none; padding: 12px 20px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+        .btn-reset:hover { background: var(--gold); }
+        /* --- TABLE ALIGNMENT & SIZING --- */
+
+#shippingTable {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0 10px !important; /* Creates the space between rows */
+    table-layout: fixed; /* Forces columns to obey the widths you set in HTML */
+}
+
+#shippingTable th, 
+#shippingTable td {
+    padding: 15px 10px;
+    text-align: left;
+    vertical-align: middle;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Specific Column Handling to prevent crowding */
+#shippingTable td:nth-child(2) { /* Customer Details */
+    line-height: 1.4;
+}
+
+#shippingTable td:nth-child(4) { /* Address */
+    font-size: 0.8rem;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+/* Tracking Input Styling */
+.tracking-input {
+    width: 100% !important;
+    max-width: 110px;
+    padding: 6px !important;
+    font-size: 0.7rem !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 6px !important;
+}
+
+/* Action Icons Alignment */
+#shippingTable td:last-child div {
+    justify-content: center;
+    display: flex;
+    gap: 12px;
+}
+
+/* Responsive fix: Ensure the table doesn't disappear on smaller screens */
+.card {
+    overflow-x: auto; /* Adds scrollbar if screen is too small */
+}
+
+/* Date Clarity and Alignment */
+.order-date {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+}
+/* --- ENLARGE TABLE & ENABLE SLIDING --- */
+
+.card {
+    overflow-x: auto; /* This enables the horizontal slide/scroll */
+    padding: 20px;
+}
+
+#shippingTable {
+    width: 100%;
+    min-width: 1200px; /* Forces the table to be wide so data isn't squashed */
+    border-collapse: separate !important;
+    border-spacing: 0 12px !important;
+    table-layout: auto !important; /* Allows columns to expand based on data */
+}
+
+#shippingTable th, 
+#shippingTable td {
+    white-space: nowrap; /* Prevents text from wrapping into multiple lines */
+    padding: 15px 25px;  /* Adds more breathing room */
+}
+
+/* Allow specifically the Address to wrap if it's very long, but keep others wide */
+#shippingTable td:nth-child(4) { 
+    white-space: normal; 
+    min-width: 250px; /* Gives the address a comfortable minimum width */
+}
+
+/* Ensure the Tracking input doesn't shrink */
+.tracking-input {
+    min-width: 130px;
+    padding: 8px !important;
+}
+
+/* Custom Scrollbar Styling to make it look premium */
+.card::-webkit-scrollbar {
+    height: 8px;
+}
+.card::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+.card::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+.btn-reset[style*="#10b981"]:hover {
+    background: #059669 !important; /* Darker green on hover */
+    transform: translateY(-2px);
+}
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>MANI MOBILES</h2>
+    <div class="nav-link active" onclick="switchAdminTab(event, 'inventory')"><i class="fas fa-layer-group"></i> Inventory</div>
+    <div class="nav-link" onclick="switchAdminTab(event, 'addProduct')"><i class="fas fa-plus-square"></i> Add Product</div>
+    <div class="nav-link" onclick="switchAdminTab(event, 'shipping')"><i class="fas fa-map-marker-alt"></i> Shipping Address</div>
+    <div class="logout-btn">
+        <div class="nav-link" onclick="firebase.auth().signOut().then(() => window.location.href='admin-login.html')"><i class="fas fa-sign-out-alt"></i> Sign Out</div>
+    </div>
+</div>
+
+<div class="main-content">
+    <div id="inventory" class="tab-content active">
+        <header><h1>Stock Inventory</h1><p>Manage listings across collections.</p></header>
+        <div class="card" style="margin-bottom: 20px;"><label>Select Brand:</label>
+            <select id="brandFilter" onchange="loadInventory(this.value)">
+                <option value="APPLE">Apple</option><option value="SAMSUNG">Samsung</option><option value="VIVO">Vivo</option>
+                <option value="OPPO">Oppo</option><option value="REALME">Realme</option><option value="POCO">Poco</option>
+                <option value="ONEPLUS">OnePlus</option><option value="Redmi">Redmi</option><option value="MOTO">Motorola</option>
+            </select>
+        </div>
+        <div class="card"><table><thead><tr><th>Product Name</th><th>Status</th><th>Price</th><th>Manage</th><th>Action</th></tr></thead><tbody id="inventoryBody"></tbody></table></div>
+    </div>
+
+    <div id="addProduct" class="tab-content">
+        <header><h1>Upload Premium Product</h1><p>Add new tech to your catalog.</p></header>
+        <div class="card">
+            <div class="form-grid">
+                <div class="form-group"><label>Product Name</label><input type="text" id="newPName"></div>
+                <div class="form-group">
+                <label>Brand</label>
+                <select id="newPBrand">
+                    <option value="APPLE">Apple</option>
+                    <option value="SAMSUNG">Samsung</option>
+                    <option value="VIVO">Vivo</option>
+                    <option value="OPPO">Oppo</option>
+                    <option value="REALME">Realme</option>
+                    <option value="POCO">Poco</option>
+                    <option value="ONEPLUS">OnePlus</option>
+                    <option value="Redmi">Redmi</option>
+                    <option value="MOTO">Motorola</option>
+                </select>
+            </div>
+                <div class="form-group"><label>Price</label><input type="text" id="newPPrice"></div>
+                <div class="form-group"><label>Old Price</label><input type="text" id="newPOldPrice"></div>
+                <div class="form-group"><label>Front Img</label><input type="text" id="imgFront"></div>
+                <div class="form-group"><label>Back Img</label><input type="text" id="imgBack"></div>
+                <div class="form-group"><label>Side Img</label><input type="text" id="imgSide"></div>
+                <div class="form-group"><label>Chip Icon</label><input type="text" id="highCpu"></div>
+                <div class="form-group"><label>RAM Icon</label><input type="text" id="highRam"></div>
+                <div class="form-group"><label>Cam Icon</label><input type="text" id="highCam"></div>
+                <div class="form-group"><label>Bolt Icon</label><input type="text" id="highBolt"></div>
+                <div class="form-group full"><label>Table Specifications</label>
+                    <div id="add-spec-container">
+                        <div class="dynamic-spec-row">
+                            <input type="text" placeholder="Label" class="spec-label-input">
+                            <input type="text" placeholder="Value" class="spec-value-input">
+                        </div>
+                    </div>
+                    <button class="btn-add-spec" onclick="addSpecRow('add-spec-container')">+ Add More Column</button>
+                </div>
+                <div class="form-group full"><label>Marketing Description</label><textarea id="newPDesc" rows="3"></textarea></div>
+                <div class="form-group full"><button class="btn-gold" onclick="addNewManiProduct()">CONFIRM & SYNC CLOUD</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="shipping" class="tab-content">
+        <header>
+            <h1>Shipping & Orders</h1>
+            <p>Manage customer deliveries and payment details.</p>
+        </header>
+
+        <div class="filter-bar card">
+            <div class="filter-group">
+                <i class="fas fa-search"></i>
+                <input type="text" id="orderSearch" placeholder="Search customer name or phone..." onkeyup="filterOrders()">
+            </div>
+            <div class="filter-group">
+                <i class="fas fa-calendar-alt"></i>
+                <input type="date" id="orderDateFilter" onchange="filterOrders()">
+            </div>
+            <button class="btn-reset" onclick="resetFilters()">
+                <i class="fas fa-redo"></i> Reset
+            </button>
+            <button class="btn-reset" style="background: #10b981;" onclick="downloadCustomerData()">
+                <i class="fas fa-file-excel"></i> Export Excel
+            </button>
+        </div>
+
+        <div class="card">
+            <table id="shippingTable">
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">Order ID</th>
+                        <th style="width: 20%;">Customer Details</th>
+                        <th style="width: 12%;">Phone</th>
+                        <th style="width: 18%;">Shipping Address</th>
+                        <th style="width: 12%;">Status & Payment</th>
+                        <th style="width: 10%;">Tracking</th> 
+                        <th style="width: 10%;">Date</th>
+                        <th style="width: 8%;">Actions</th>   
+                    </tr>
+                </thead>
+                <tbody id="shippingBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="editModal" class="mani-admin-modal" style="display:none;">
+    <div class="modal-card">
+        <h3>Edit Product</h3>
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+            <div class="form-group full"><label>Product Name</label><input type="text" id="editName"></div>
+            <div class="form-group"><label>Price</label><input type="text" id="editPrice"></div>
+            <div class="form-group"><label>Old Price</label><input type="text" id="editOldPrice"></div>
+            <div class="form-group"><label>Stock</label><select id="editStock"><option value="true">In Stock</option><option value="false">Out of Stock</option></select></div>
+            
+            <div class="form-group"><label>Front Img</label><input type="text" id="editImgFront"></div>
+            <div class="form-group"><label>Back Img</label><input type="text" id="editImgBack"></div>
+            <div class="form-group"><label>Side Img</label><input type="text" id="editImgSide"></div>
+            
+            <div class="form-group"><label>Chip Icon</label><input type="text" id="editHighCpu"></div>
+            <div class="form-group"><label>RAM Icon</label><input type="text" id="editHighRam"></div>
+            <div class="form-group"><label>Cam Icon</label><input type="text" id="editHighCam"></div>
+            <div class="form-group"><label>Bolt Icon</label><input type="text" id="editHighBolt"></div>
+
+            <div class="form-group full"><label>Table Specs</label>
+                <div id="edit-spec-container"></div>
+                <button class="btn-add-spec" onclick="addSpecRow('edit-spec-container')">+ Add More Column</button>
+            </div>
+            <div class="form-group full"><label>Description</label><textarea id="editDesc" rows="2"></textarea></div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:20px;">
+            <button class="btn-gold" onclick="saveManiChanges()">SAVE</button>
+            <button onclick="closeEditModal()" style="background:#eee; border:none; padding:10px; border-radius:8px; cursor:pointer; width:100px;">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+
+
+<script>
+    let allOrders = [];
+    let allManiOrders = []; 
+   const firebaseConfig = {
+  apiKey: "AIzaSyB9vxN9oZJVWuuHC_oDjgAdSkq4s7Gxl5w",
+  authDomain: "mani-mobiles-store.firebaseapp.com",
+  projectId: "mani-mobiles-store",
+  storageBucket: "mani-mobiles-store.firebasestorage.app",
+  messagingSenderId: "55428798931",
+  appId: "1:55428798931:web:88047d2d8797e9b9897726",
+  measurementId: "G-6JKXG5EBEB"
+};
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    let currentSelectedBrand = "APPLE";
+
+    function switchAdminTab(e, tabId) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        const targetTab = document.getElementById(tabId);
+        if (targetTab) targetTab.classList.add('active');
+        if (e) e.currentTarget.classList.add('active');
+        if (tabId === 'inventory') loadInventory(currentSelectedBrand);
+        if (tabId === 'shipping') loadShippingDetails(); 
+    }
+
+    async function deleteOrder(id) {
+        if(confirm("Are you sure you want to remove this order?")) {
+            await db.collection("orders").doc(id).delete();
+            loadShippingDetails();
+        }
+    }
+
+    function addSpecRow(containerId, label = '', value = '') {
+        const container = document.getElementById(containerId);
+        const div = document.createElement('div');
+        div.className = 'dynamic-spec-row';
+        div.innerHTML = `
+            <input type="text" placeholder="Label" class="spec-label-input" value="${label}">
+            <input type="text" placeholder="Value" class="spec-value-input" value="${value}">
+            <i class="fas fa-minus-circle remove-spec" onclick="this.parentElement.remove()"></i>
+        `;
+        container.appendChild(div);
+    }
+
+    function getSpecsFromContainer(containerId) {
+        const rows = document.querySelectorAll(`#${containerId} .dynamic-spec-row`);
+        let specs = [];
+        rows.forEach(row => {
+            const l = row.querySelector('.spec-label-input').value.trim();
+            const v = row.querySelector('.spec-value-input').value.trim();
+            if(l) specs.push({ label: l, value: v });
+        });
+        return specs;
+    }
+
+    async function addNewManiProduct() {
+        const specs = getSpecsFromContainer('add-spec-container');
+        const data = {
+            name: document.getElementById('newPName').value.trim(),
+            brand: document.getElementById('newPBrand').value,
+            price: '₹' + document.getElementById('newPPrice').value.replace('₹','').trim(),
+            oldPrice: '₹' + document.getElementById('newPOldPrice').value.replace('₹','').trim(),
+            img: document.getElementById('imgFront').value.trim(),
+            imgBack: document.getElementById('imgBack').value.trim(),
+            imgSide: document.getElementById('imgSide').value.trim(),
+            highCpu: document.getElementById('highCpu').value.trim(),
+            highRam: document.getElementById('highRam').value.trim(),
+            highCam: document.getElementById('highCam').value.trim(),
+            highBolt: document.getElementById('highBolt').value.trim(),
+            description: document.getElementById('newPDesc').value.trim(),
+            tableSpecs: specs,
+            inStock: true,
+            timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        await db.collection(data.brand).add(data);
+        alert("Synced!"); location.reload();
+    }
+
+    async function loadInventory(brand) {
+        currentSelectedBrand = brand;
+        const body = document.getElementById('inventoryBody');
+        const snap = await db.collection(brand).orderBy("timestamp", "desc").get();
+        body.innerHTML = snap.docs.map(doc => {
+            const data = doc.data();
+            const productJson = JSON.stringify({id: doc.id, ...data}).replace(/'/g, "&apos;");
+            const isStocked = data.inStock === true || data.inStock === "true";
+            const statusBadge = isStocked ? `<span class="status-pill in">Available</span>` : `<span class="status-pill out">SOLD OUT</span>`;
+            return `<tr>
+                <td><strong>${data.name}</strong></td>
+                <td>${statusBadge}</td>
+                <td class="price-text">${data.price}</td>
+                <td>
+                    <div style="display:flex; gap:5px;">
+                        <button class="btn-manage" onclick='openEditModal(${productJson})'>Edit</button>
+                        <button class="btn-manage" style="border-color:#2563eb; color:#2563eb;" onclick='duplicateManiProduct(${productJson})'><i class="fas fa-copy"></i></button>
+                    </div>
+                </td>
+                <td><i class="fas fa-trash" style="color:red;cursor:pointer" onclick="deleteProd('${doc.id}')"></i></td>
+            </tr>`;
+        }).join('');
+    }
+
+    function duplicateManiProduct(data) {
+        switchAdminTab(null, 'addProduct');
+        document.getElementById('newPName').value = data.name;
+        document.getElementById('newPBrand').value = data.brand || currentSelectedBrand;
+        document.getElementById('newPPrice').value = data.price.replace('₹', '');
+        document.getElementById('newPOldPrice').value = (data.oldPrice || "").replace('₹', '');
+        document.getElementById('imgFront').value = data.img || "";
+        document.getElementById('imgBack').value = data.imgBack || "";
+        document.getElementById('imgSide').value = data.imgSide || "";
+        document.getElementById('highCpu').value = data.highCpu || "";
+        document.getElementById('highRam').value = data.highRam || "";
+        document.getElementById('highCam').value = data.highCam || "";
+        document.getElementById('highBolt').value = data.highBolt || "";
+        document.getElementById('newPDesc').value = data.description || "";
+        const container = document.getElementById('add-spec-container');
+        container.innerHTML = "";
+        if(data.tableSpecs && data.tableSpecs.length > 0) {
+            data.tableSpecs.forEach(s => addSpecRow('add-spec-container', s.label, s.value));
+        } else { addSpecRow('add-spec-container'); }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openEditModal(data) {
+        document.getElementById('editId').value = data.id;
+        document.getElementById('editName').value = data.name;
+        document.getElementById('editPrice').value = data.price;
+        document.getElementById('editOldPrice').value = data.oldPrice || "";
+        document.getElementById('editStock').value = data.inStock !== false ? "true" : "false";
+        document.getElementById('editImgFront').value = data.img || "";
+        document.getElementById('editImgBack').value = data.imgBack || "";
+        document.getElementById('editImgSide').value = data.imgSide || "";
+        document.getElementById('editHighCpu').value = data.highCpu || "";
+        document.getElementById('editHighRam').value = data.highRam || "";
+        document.getElementById('editHighCam').value = data.highCam || "";
+        document.getElementById('editHighBolt').value = data.highBolt || "";
+        document.getElementById('editDesc').value = data.description || "";
+        const container = document.getElementById('edit-spec-container');
+        container.innerHTML = "";
+        if(data.tableSpecs) { data.tableSpecs.forEach(s => addSpecRow('edit-spec-container', s.label, s.value)); }
+        document.getElementById('editModal').style.display = 'flex';
+    }
+
+    async function saveManiChanges() {
+        const id = document.getElementById('editId').value;
+        const specs = getSpecsFromContainer('edit-spec-container');
+        await db.collection(currentSelectedBrand).doc(id).update({
+            name: document.getElementById('editName').value,
+            price: document.getElementById('editPrice').value,
+            oldPrice: document.getElementById('editOldPrice').value,
+            img: document.getElementById('editImgFront').value,
+            imgBack: document.getElementById('editImgBack').value,
+            imgSide: document.getElementById('editImgSide').value,
+            highCpu: document.getElementById('editHighCpu').value,
+            highRam: document.getElementById('editHighRam').value,
+            highCam: document.getElementById('editHighCam').value,
+            highBolt: document.getElementById('editHighBolt').value,
+            description: document.getElementById('editDesc').value,
+            tableSpecs: specs,
+            inStock: document.getElementById('editStock').value === "true"
+        });
+        alert("Updated!"); location.reload();
+    }
+
+    function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
+    async function deleteProd(id) { if(confirm("Delete?")) { await db.collection(currentSelectedBrand).doc(id).delete(); loadInventory(currentSelectedBrand); } }
+
+    firebase.auth().onAuthStateChanged(user => { 
+        if(user && user.email === "manimobiles2625@gmail.com") loadInventory("APPLE"); 
+        else window.location.href = 'admin-login.html'; 
+    });
+
+    // --- UPDATED SHIPPING LOAD ---
+    async function loadShippingDetails() {
+        const body = document.getElementById('shippingBody');
+        if (!body) return;
+        body.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:50px; color:var(--gold);"><i class="fas fa-sync fa-spin"></i> Syncing Orders...</td></tr>';
+
+        try {
+            const snap = await db.collection("orders").orderBy("timestamp", "desc").get();
+            allOrders = snap.docs.map(doc => ({ id: doc.id, ...doc.data() })); 
+            allManiOrders = allOrders; 
+            displayOrders(allOrders);
+            
+            if (snap.empty) {
+                body.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:50px; color:var(--text-muted);">No orders found in database.</td></tr>';
+            }
+        } catch (e) {
+            console.error(e);
+            body.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#ef4444; padding:50px;">Error loading orders: ${e.message}</td></tr>`;
+        }
+    }
+
+   async function updateOrderStatus(docId, newStatus) {
+    try {
+        await db.collection("orders").doc(docId).update({ status: newStatus });
+
+        const doc = await db.collection("orders").doc(docId).get();
+        const d = doc.data();
+        
+        const orderID = d.orderId || docId.substring(0,8).toUpperCase();
+        const totalAmount = d.total || "0";
+        
+        // Create a clean list of product names
+        const productList = d.items ? d.items.map(i => i.name).join(", ") : "Product";
+
+        // Send the specific WhatsApp message with price details
+        sendProfessionalWhatsApp(d.customerPhone, d.customerName, orderID, newStatus, d.trackingId || "", productList, totalAmount);
+
+        loadShippingDetails(); 
+    } catch (e) {
+        alert("Update failed: " + e.message);
+    }
+    }
+
+    async function updateTrackingId(docId, val) {
+        try {
+            await db.collection("orders").doc(docId).update({ trackingId: val });
+        } catch (e) { console.error(e); }
+    }
+
+    function printInvoice(id, name, phone, address, date, itemsEncoded, total) {
+        const items = JSON.parse(decodeURIComponent(itemsEncoded));
+        const invoiceWindow = window.open('', '_blank');
+        let itemsRows = items.map(item => `<tr><td style="padding:12px; border-bottom:1px solid #eee;">${item.name}</td><td style="padding:12px; border-bottom:1px solid #eee; text-align:right;">${item.price}</td></tr>`).join('');
+        invoiceWindow.document.write(`<html><head><title>Invoice - ${id}</title><style>body { font-family: 'Inter', sans-serif; padding: 40px; color: #333; }.header { text-align: center; border-bottom: 2px solid #bfa34b; padding-bottom: 10px; }table { width: 100%; border-collapse: collapse; margin-top: 20px; }th { text-align: left; background: #f4f4f4; padding: 10px; }.total { text-align: right; font-size: 1.2rem; font-weight: bold; margin-top: 20px; color: #bfa34b; }</style></head><body><div class="header"><h1>MANI MOBILES</h1></div><p><strong>Customer:</strong> ${name} | <strong>Order:</strong> #${id}</p><table><thead><tr><th>Item</th><th style="text-align:right;">Price</th></tr></thead><tbody>${itemsRows}</tbody></table><div class="total">Total: ${total.includes('₹') ? total : '₹' + total}</div><script>window.onload = function() { window.print(); window.close(); }<\/script></body></html>`);
+        invoiceWindow.document.close();
+    }
+
+    function sendWhatsAppUpdate(phone, name, orderId) {
+        let cleanPhone = phone.replace(/\D/g, '');
+        if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+        const message = `Hi ${name},%0A%0AGreat news! Your order *#${orderId}* from *Mani Mobiles* has been shipped. 🚀%0A%0AThank you for shopping with us!`;
+        window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank');
+    }
+
+    function filterOrders() {
+        const searchTerm = document.getElementById('orderSearch').value.toLowerCase();
+        const dateInput = document.getElementById('orderDateFilter').value; 
+        const filtered = allManiOrders.filter(order => {
+            const matchesSearch = (order.customerName || '').toLowerCase().includes(searchTerm) || (order.customerPhone || '').includes(searchTerm);
+            let matchesDate = true;
+            if (dateInput) {
+                const d = new Date(dateInput);
+                const formatted = `${d.getDate()} ${d.toLocaleString('en-IN', { month: 'short' })} ${d.getFullYear()}`;
+                matchesDate = (order.date || '').includes(formatted);
+            }
+            return matchesSearch && matchesDate;
+        });
+        displayOrders(filtered); 
+    }
+
+    function resetFilters() {
+        document.getElementById('orderSearch').value = "";
+        document.getElementById('orderDateFilter').value = "";
+        displayOrders(allManiOrders);
+    }
+
+    // --- MASTER DISPLAY FUNCTION ---
+    function displayOrders(ordersList) {
+        const body = document.getElementById('shippingBody');
+        if (!body) return;
+        if (ordersList.length === 0) {
+            body.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:50px;">No matching orders found.</td></tr>';
+            return;
+        }
+
+        body.innerHTML = ordersList.map(order => {
+            const displayId = order.orderId || order.id.substring(0,8).toUpperCase();
+            const currentStatus = order.status || 'Processing';
+            const itemsHtml = order.items ? order.items.map(i => `<span class="item-detail">${i.name}</span>`).join('') : '';
+            const totalAmount = order.total || '0';
+
+            return `
+                <tr>
+                    <td><span class="order-id">${displayId}</span></td>
+                    <td>
+                        <div style="font-weight:700;">${order.customerName || 'N/A'}</div>
+                        <div class="item-list">${itemsHtml}</div>
+                    </td>
+                    <td>${order.customerPhone || 'N/A'}</td>
+                    <td><div style="font-size:0.8rem; max-width:180px;">${order.customerAddress || 'N/A'}</div></td>
+                    <td>
+                        <div style="margin-bottom:8px; font-size:0.75rem; font-weight:700; color:#64748b;">${order.paymentMethod || 'COD'}</div>
+                        <select class="status-select status-${currentStatus.toLowerCase()}" onchange="updateOrderStatus('${order.id}', this.value)">
+                            <option value="Processing" ${currentStatus === 'Processing' ? 'selected' : ''}>Processing</option>
+                            <option value="Shipped" ${currentStatus === 'Shipped' ? 'selected' : ''}>Shipped</option>
+                            <option value="Delivered" ${currentStatus === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                        </select>
+                    </td>
+                    <td>
+                        <div style="display:flex; gap:5px; align-items:center;">
+                            <input type="text" id="track-${order.id}" class="tracking-input" 
+                            style="width:100px; padding:6px; border-radius:6px; border:1px solid #ddd; font-size:0.75rem;" 
+                            placeholder="Tracking ID" value="${order.trackingId || ''}" 
+                            onblur="updateTrackingId('${order.id}', this.value)">
+        
+                        <i class="fas fa-magic" style="color:var(--gold); cursor:pointer; font-size:0.9rem;" 
+                         title="Generate Tracking ID"
+                         onclick="generateManiTracking('${order.id}')"></i>
+                        </div>
+                    </td>
+                    <td><span class="order-date">${order.date || 'N/A'}</span></td>
+                    <td>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <i class="fas fa-print" style="color:var(--gold); cursor:pointer; font-size:1.1rem;" 
+                               onclick="printInvoice('${displayId}', '${order.customerName}', '${order.customerPhone}', '${order.customerAddress}', '${order.date}', '${encodeURIComponent(JSON.stringify(order.items))}', '${totalAmount}')"></i>
+                            <i class="fas fa-trash-alt" style="color:#ef4444; cursor:pointer; font-size:1.1rem;" onclick="deleteOrder('${order.id}')"></i>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+    async function generateManiTracking(docId) {
+    // Generates a professional ID like MN-SHIP-8829-IN
+    const randomNum = Math.floor(1000 + Math.random() * 9000);
+    const trackingID = `MN-SHIP-${randomNum}-IN`;
+    
+    try {
+        await db.collection("orders").doc(docId).update({
+            trackingId: trackingID
+        });
+        
+        // Update the input box on screen immediately
+        const input = document.getElementById(`track-${docId}`);
+        if(input) input.value = trackingID;
+        
+        // Optional: Trigger a notification if you have that function
+        alert("Tracking ID Generated: " + trackingID);
+        
+        loadShippingDetails(); // Refresh the table to sync everything
+    } catch (e) {
+        console.error("Error generating tracking:", e);
+    }
+    }
+
+    function sendProfessionalWhatsApp(phone, name, orderId, status, tracking, products, total) {
+    let cleanPhone = phone.replace(/\D/g, '');
+    if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+
+    let message = "";
+    const storeName = "*MANI MOBILES* 📱";
+
+    if (status === "Processing") {
+        message = `${storeName}%0A*Order Confirmed*%0A---------------------------%0AHi *${name}*,%0A%0AYour order *#${orderId}* is confirmed!%0A%0A*Items:* ${products}%0A*Bill Total:* ${total}%0A%0AOur team is preparing your package. Thank you for shopping with us!`;
+    } 
+    else if (status === "Shipped") {
+        message = `${storeName}%0A*Order Dispatched* 🚀%0A---------------------------%0AHi *${name}*,%0A%0AYour order *#${orderId}* has been shipped!%0A%0A*Items:* ${products}%0A*Tracking ID:* ${tracking || "In Transit"}%0A*Total Amount:* ${total}%0A%0AStay tuned, your device is arriving soon!`;
+    } 
+    else if (status === "Delivered") {
+        message = `${storeName}%0A*Order Delivered* 🎉%0A---------------------------%0AHi *${name}*,%0A%0AThe wait is over! Your order *#${orderId}* (${products}) has been delivered.%0A%0A*Paid Amount:* ${total}%0A%0AEnjoy your new device! Tag us in your unboxing video. ✨`;
+    }
+
+    if (message !== "") {
+        const whatsappUrl = `https://wa.me/${cleanPhone}?text=${message}`;
+        window.open(whatsappUrl, '_blank');
+    }
+    }
+
+    function downloadCustomerData() {
+    if (allManiOrders.length === 0) {
+        alert("No data available to download!");
+        return;
+    }
+
+    // 1. Define CSV Headers
+    let csvContent = "data:text/csv;charset=utf-8,";
+    csvContent += "Order ID,Customer Name,Phone,Address,Items,Total Amount,Status,Date\n";
+
+    // 2. Format the data rows
+    allManiOrders.forEach(order => {
+        const orderId = order.orderId || order.id.substring(0,8).toUpperCase();
+        const name = order.customerName || "N/A";
+        const phone = order.customerPhone || "N/A";
+        // Remove commas from address to prevent CSV format breaking
+        const address = (order.customerAddress || "N/A").replace(/,/g, " ");
+        const items = order.items ? order.items.map(i => i.name).join(" | ") : "N/A";
+        const total = (order.total || "0").replace(/₹/g, "");
+        const status = order.status || "Processing";
+        const date = order.date || "N/A";
+
+        const row = `${orderId},${name},${phone},${address},${items},${total},${status},${date}\n`;
+        csvContent += row;
+    });
+
+    // 3. Create a download link and trigger it
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `Mani_Mobiles_Customers_${new Date().toLocaleDateString()}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    }
+</script>
+</body>
+</html>

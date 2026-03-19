@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    
+    <title>Mani Mobiles | Member Sign In</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="running-announcement-bar">
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+            </div>
+            <button class="close-running-bar" onclick="this.parentElement.parentElement.style.display='none'">&times;</button>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="top-bar">
+            <div class="header-container">
+                <div class="logo-group">
+                    <a href="index.html">
+                        <img src="assets/images/logo.png" alt="MM Logo" class="brand-logo">
+                    </a>
+                    <span class="brand-name">Mani&nbsp; <span class="gold-text">Mobiles</span></span>
+                </div>
+                
+                <div class="search-wrapper">
+                    <input type="text" id="globalSearchInput" placeholder="Search for the latest smartphones..." onkeyup="maniMobilesSearch()">
+                    <button><i class="fas fa-search"></i></button>
+                    <div id="searchDropdown" class="search-results-dropdown"></div>
+                </div>
+
+                <div class="action-icons">
+                    <div id="auth-header-action">
+                        <a href="login.html" class="icon-link"><i class="far fa-user"></i></a>
+                    </div>
+                    
+                    <a href="wishlist.html" class="icon-link wishlist-btn">
+                        <i class="fa-regular fa-heart"></i>
+                        <span class="badge" id="wishlist-count">0</span> 
+                    </a>
+                    
+                    <a href="cart.html" class="icon-link cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cart-count">0</span> 
+                    </a>
+                </div>
+            </div>
+        </div>
+        <nav class="navigation-menu">
+            <a href="index.html">Home</a>
+            <a href="collections.html">Collections</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+<div class="luxury-light-overlay">
+    <div class="elegant-auth-card">
+        <div class="brand-header">
+            <img src="assets/images/logo.png" alt="Mani Mobiles" class="header-logo">
+            <div class="brand-text">
+                <span class="main-brand">MANI</span>
+                <span class="sub-brand">MOBILES</span>
+            </div>
+        </div>
+
+        <div class="form-intro">
+            <h2>Welcome Back</h2>
+            <p>Please sign in to your exclusive account</p>
+        </div>
+
+        <form class="clean-form" onsubmit="handleAuth(event)">
+            <div class="input-set">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail" placeholder="e.g. alex@mani.com" required>
+            </div>
+
+            <div class="input-set">
+                <label>Password</label>
+                <input type="password" id="loginPass" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-gold-action">
+                SIGN IN
+            </button>
+        </form>
+
+        <div class="auth-helper">
+            <span>New member?</span> <a href="signup.html">Create an account</a>
+        </div>
+    </div>
+</div>
+<footer class="premium-footer">
+    <div class="footer-grid-container">
+        <div class="footer-column brand-info">
+            <div class="footer-logo-wrap">
+                <img src="assets/images/logob.jpg" alt="Mani Mobiles">
+                <span class="brand-name">MANI MOBILES</span>
+            </div>
+            <p>Your premier destination for luxury mobile technology and world-class service.</p>
+            <div class="social-links-row">
+                <a href="#" class="social-icon-circle"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fas fa-map-marker-alt"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h4>INFORMATION</h4>
+            <ul>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="about.html" class="active">Delivery Info</a></li>
+                <li><a href="about.html" class="active">Privacy Policy</a></li>
+                <li><a href="about.html" class="active">Terms & Conditions</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>Address Info</h4>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Address: #17, Municipality Vaniga Valagam, Dharmapuri - 636701.</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>Ph: +91 98426 77014, 70101 32033</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>Email: Manimobiles425@gmail.com</span>
+            </div>
+        </div>
+        <div class="payment-methods">
+            <span class="pay-label">SECURE PAYMENTS:</span>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI" class="pay-icon upi-white">
+        
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="pay-icon card-icon">
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-grid-container bottom-flex">
+            <p class="copyright-text">&copy; 2026 Mani Mobiles. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>

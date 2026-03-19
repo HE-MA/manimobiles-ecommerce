@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    
+    <title>Mani Mobiles | Premium Smartphone Store</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="running-announcement-bar">
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+            </div>
+            <button class="close-running-bar" onclick="this.parentElement.parentElement.style.display='none'">&times;</button>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="top-bar">
+            <div class="header-container">
+                <div class="logo-group">
+                    <a href="index.html">
+                        <img src="assets/images/logo.png" alt="MM Logo" class="brand-logo">
+                    </a>
+                    <span class="brand-name">Mani&nbsp; <span class="gold-text">Mobiles</span></span>
+                </div>
+                
+                <div class="search-wrapper">
+                    <input type="text" id="globalSearchInput" placeholder="Search for the latest smartphones..." onkeyup="maniMobilesSearch()">
+                    <button><i class="fas fa-search"></i></button>
+                    <div id="searchDropdown" class="search-results-dropdown"></div>
+                </div>
+
+                <div class="action-icons">
+                    <div id="auth-header-action">
+                        <a href="login.html" class="icon-link"><i class="far fa-user"></i></a>
+                    </div>
+                    
+                    <a href="wishlist.html" class="icon-link wishlist-btn">
+                        <i class="fa-regular fa-heart"></i>
+                        <span class="badge" id="wishlist-count">0</span> 
+                    </a>
+                    
+                    <a href="cart.html" class="icon-link cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cart-count">0</span> 
+                    </a>
+                    
+                    <div id="authModal" class="auth-modal-overlay" style="display: none;">
+                        <div class="auth-modal-card">
+                            <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+                            <div class="modal-icon"><i class="fas fa-user-lock"></i></div>
+                            <h2>Member Access Required</h2>
+                            <p>To curate your luxury collection and manage your bag, please sign in to your Mani Mobiles account.</p>
+                            <div class="auth-modal-btns">
+                                <a href="login.html" class="btn-login-now">SIGN IN</a>
+                                <a href="signup.html" class="btn-signup-now">CREATE ACCOUNT</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navigation-menu">
+            <a href="index.html">Home</a>
+            <a href="collections.html" class="active">Collections</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+    <style>
+        /* Fix Alignment and Style */
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.rel-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Keeps buttons aligned at bottom */
+    transition: 0.3s;
+}
+
+.rel-img-wrap {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.rel-img-wrap img {
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.rel-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 5px 0;
+    height: 40px; /* Limits title height */
+    overflow: hidden;
+}
+
+.rel-desc {
+    font-size: 0.8rem;
+    color: #777;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Shows only 2 lines of description */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.btn-detail-link {
+    display: block;
+    text-align: center;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-detail-link:hover {
+    background: #bfa34b;
+}
+/* PREMIUM RELATED PRODUCTS ALIGNMENT */
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.rel-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Ensures all cards are same height */
+    transition: all 0.3s ease;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.rel-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.rel-img-wrap {
+    height: 180px; /* Fixed height for image area */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.rel-img-wrap img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.rel-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 10px 0 5px;
+    color: #111;
+    display: -webkit-box;
+    -webkit-line-clamp: 1; /* Limits title to one line */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.rel-desc {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    height: 2.8em; /* Exactly 2 lines of text height */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.rel-price {
+    color: #bfa34b;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: auto; /* Pushes price and button to bottom */
+    margin-bottom: 15px;
+}
+
+.btn-detail-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-detail-link:hover {
+    background: #bfa34b;
+}
+
+/* Sold Out Overlay for Related Cards */
+.rel-card.is-sold-out img {
+    filter: grayscale(1) opacity(0.5);
+}
+
+.rel-sold-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff0000;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    z-index: 5;
+}
+/* Clean Grey Style for Out of Stock */
+.rel-disabled-grey {
+    background-color: #f3f4f6 !important; /* Very light grey */
+    color: #9ca3af !important;           /* Muted text color */
+    border: 1px solid #e5e7eb !important;
+    cursor: not-allowed !important;
+    pointer-events: none;                 /* Completely unclickable */
+    box-shadow: none !important;
+}
+
+/* Matching image overlay for consistency */
+.rel-card.is-sold-out .rel-img-wrap img {
+    filter: grayscale(1) opacity(0.4);
+    transition: 0.3s;
+}
+
+/* Positioning for the image badge */
+.rel-sold-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #9ca3af; /* Matching light grey */
+    color: white;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    z-index: 5;
+}
+</style>
+
+    <div id="master-product-details-container">
+    <div style="text-align:center; padding:100px; color:#bfa34b;">
+        <i class="fas fa-spinner fa-spin" style="font-size:3rem;"></i>
+        <p>Syncing Premium Details...</p>
+    </div>
+</div>
+<section class="related-products-section" style="padding: 50px 0; border-top: 1px solid #eee;">
+    <div class="container">
+        <h2 style="margin-bottom: 30px; font-family: 'Inter';">Related <span class="gold-text">Smartphones</span></h2>
+        <div id="related-products-grid" class="related-grid"></div>
+            
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    // 1. GET THE PRODUCT INFO FROM THE URL
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get('id');
+    const brandName = params.get('brand');
+
+    if (!productId || !brandName) {
+        window.location.href = 'index.html';
+        return;
+    }
+
+    try {
+        // 2. FETCH DATA FROM FIREBASE (ONLY ONCE)
+        const doc = await db.collection(brandName).doc(productId).get();
+        if (!doc.exists) {
+            alert("Product not found in Cloud.");
+            return;
+        }
+        const p = doc.data();
+        const container = document.getElementById('master-product-details-container');
+        
+        // 3. CALCULATE SAVINGS
+        const numericPrice = parseInt(p.price.replace(/[^0-9]/g, '')) || 0;
+        const numericOldPrice = parseInt(p.oldPrice.replace(/[^0-9]/g, '')) || 0;
+        const savings = numericOldPrice - numericPrice;
+
+        // 4. RENDER YOUR EXACT UI
+        container.innerHTML = `
+        <section class="product-details-section">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> / <a href="brand-${brandName.toLowerCase()}.html">${brandName}</a> / <span>${p.name}</span>
+                </div>
+                <div class="details-wrapper">
+                    <div class="product-image-gallery">
+                        <div class="main-img-card">
+                            <button class="wishlist-heart-btn" data-id="${doc.id}" data-name="${p.name}" data-price="${p.price}" data-img="${p.img}" onclick="handleWishlist(this, event)">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <img src="${p.img}" alt="${p.name}" id="mainProductImg">
+                        </div>
+                        <div class="thumbnail-group">
+                            <img src="${p.img}" class="thumb-img active" onclick="changeImage(this.src)" alt="Front">
+                            ${p.imgBack ? `<img src="${p.imgBack}" class="thumb-img" onclick="changeImage(this.src)" alt="Back">` : ''}
+                            ${p.imgSide ? `<img src="${p.imgSide}" class="thumb-img" onclick="changeImage(this.src)" alt="Side">` : ''}
+                        </div>
+                    </div>
+                    <div class="product-info-box">
+                        <span class="brand-badge">Premium Selection</span>
+                        <h1 class="product-main-title">${p.name}</h1>
+                        <div class="price-container">
+                            <span class="discount-price">${p.price}</span>
+                            <span class="original-price">${p.oldPrice}</span>
+                            ${savings > 0 ? `<span class="save-tag">Save ₹${savings.toLocaleString()}</span>` : ''}
+                        </div>
+                        <div class="spec-highlights">
+                            ${p.highCpu ? `<div class="spec-item"><i class="fa-solid fa-microchip"></i> <span>${p.highCpu}</span></div>` : ''}
+                            ${p.highRam ? `<div class="spec-item"><i class="fa-solid fa-memory"></i> <span>${p.highRam}</span></div>` : ''}
+                            ${p.highCam ? `<div class="spec-item"><i class="fa-solid fa-camera"></i> <span>${p.highCam}</span></div>` : ''}
+                            ${p.highBolt ? `<div class="spec-item"><i class="fa-solid fa-bolt"></i> <span>${p.highBolt}</span></div>` : ''}
+                        </div>
+                        <div class="purchase-actions">
+                            <button class="btn-add-cart" data-id="${doc.id}" data-name="${p.name}" data-price="${p.price}" data-img="${p.img}" onclick="addToCartGlobal(this)">Add to Cart</button>
+                            <button class="btn-buy-now" data-id="${doc.id}" data-name="${p.name}" data-price="${p.price}" data-img="${p.img}" onclick="buyNowGlobal(this)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="container">
+            <div class="info-tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'description')">Description</button>
+                <button class="tab-btn" onclick="openTab(event, 'specifications')">Specifications</button>
+            </div>
+            <div id="description" class="tab-pane active">
+                <div class="description-box">
+                    <h3 class="detail-title">Exquisite Features</h3>
+                    <p>${p.description}</p>
+                </div>
+            </div>
+            <div id="specifications" class="tab-pane" style="display:none;">
+                <table class="specs-table">
+                    <tbody>
+                        ${p.tableSpecs ? p.tableSpecs.map(spec => `
+                            <tr>
+                                <td class="spec-label">${spec.label}</td>
+                                <td class="spec-value">${spec.value}</td>
+                            </tr>
+                        `).join('') : '<tr><td colspan="2" style="text-align:center; padding:20px;">Detailed specifications arriving soon.</td></tr>'}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        `;
+
+        // 5. RUN SECONDARY LOGIC AFTER MAIN UI IS READY
+        loadRelatedManiProducts(brandName, productId);
+        syncWishlistUI();
+        updateGlobalBadges();
+
+    } catch (error) {
+        console.error("Master Template Error:", error);
+    }
+});
+
+// Helper for image switching
+function changeImage(src) {
+    const mainImg = document.getElementById('mainProductImg');
+    if (mainImg) mainImg.src = src;
+    document.querySelectorAll('.thumb-img').forEach(img => img.classList.remove('active'));
+    if (event.target) event.target.classList.add('active');
+}
+
+// Helper for tabs
+function openTab(evt, tabName) {
+    const panes = document.getElementsByClassName("tab-pane");
+    for (let i = 0; i < panes.length; i++) {
+        panes[i].style.display = "none";
+        panes[i].classList.remove("active");
+    }
+    const btns = document.getElementsByClassName("tab-btn");
+    for (let i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+    
+    document.getElementById(tabName).style.display = "block";
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+}
+async function loadRelatedManiProducts(currentBrand, currentId) {
+    const relatedGrid = document.getElementById('related-products-grid');
+    if (!relatedGrid) return;
+
+    try {
+        const snap = await db.collection(currentBrand).limit(5).get();
+
+       const relatedHtml = snap.docs
+    .filter(doc => doc.id !== currentId) 
+    .slice(0, 4) 
+    .map(doc => {
+        const p = doc.data();
+        const detailURL = `product-details.html?id=${doc.id}&brand=${currentBrand}`;
+        
+        // Detect Sold Out Status (Boolean or String)
+        const isSoldOut = p.inStock === false || p.inStock === "false";
+        
+        const shortDesc = p.description ? p.description.substring(0, 50) + "..." : "Premium Selection";
+
+        return `
+        <div class="rel-card ${isSoldOut ? 'is-sold-out' : ''}">
+            ${isSoldOut ? '<span class="rel-sold-badge">SOLD OUT</span>' : ''}
+            <div class="rel-img-wrap">
+                <img src="${p.img}" alt="${p.name}">
+            </div>
+            <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                <h3 class="rel-title">${p.name}</h3>
+                <p class="rel-desc">${shortDesc}</p>
+                <p style="color:#bfa34b; font-weight:700; margin-bottom:12px; font-size: 1.1rem;">${p.price}</p>
+            </div>
+            
+            ${isSoldOut ? 
+                `<span class="btn-detail-link rel-disabled-grey">OUT OF STOCK</span>` : 
+                `<button type="button" class="btn-detail-link" 
+                    onclick="event.stopPropagation(); window.location.href='${detailURL}';">
+                    VIEW DETAILS
+                </button>`
+            }
+        </div>`;
+    }).join('');
+        relatedGrid.innerHTML = relatedHtml;
+
+    } catch (e) {
+        console.error("Related Sync Error:", e);
+    }
+}
+
+// Ensure it loads AFTER the main product is ready
+
+
+</script>
+ <footer class="premium-footer">
+    <div class="footer-grid-container">
+        <div class="footer-column brand-info">
+            <div class="footer-logo-wrap">
+                <img src="assets/images/logob.jpg" alt="Mani Mobiles">
+                <span class="brand-name">MANI MOBILES</span>
+            </div>
+            <p>Your premier destination for luxury mobile technology and world-class service.</p>
+            <div class="social-links-row">
+                <a href="#" class="social-icon-circle"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fas fa-map-marker-alt"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h4>INFORMATION</h4>
+            <ul>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="about.html" class="active">Delivery Info</a></li>
+                <li><a href="about.html" class="active">Privacy Policy</a></li>
+                <li><a href="about.html" class="active">Terms & Conditions</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>Address Info</h4>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Address: #17, Municipality Vaniga Valagam, Dharmapuri - 636701.</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>Ph: +91 98426 77014, 70101 32033</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>Email: Manimobiles425@gmail.com</span>
+            </div>
+        </div>
+        <div class="payment-methods">
+            <span class="pay-label">SECURE PAYMENTS:</span>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI" class="pay-icon upi-white">
+        
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="pay-icon card-icon">
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-grid-container bottom-flex">
+            <p class="copyright-text">&copy; 2026 Mani Mobiles. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>

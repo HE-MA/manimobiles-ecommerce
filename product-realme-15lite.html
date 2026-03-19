@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Mani Mobiles | Premium Smartphone Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <div class="running-announcement-bar">
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+            <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+            <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+            <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+        </div>
+        <button class="close-running-bar" onclick="this.parentElement.parentElement.style.display='none'">&times;</button>
+    </div>
+</div>
+    
+</head>
+<header class="main-header">
+    <div class="top-bar">
+        <div class="header-container">
+            <div class="logo-group">
+                <a href="index.html">
+                <img src="assets/images/logo.png" alt="MM Logo" class="brand-logo">
+                </a>
+                <span class="brand-name">Mani&nbsp; <span class="gold-text">Mobiles</span></span>
+            </div>
+            <div class="search-wrapper">
+    <input type="text" id="globalSearchInput" placeholder="Search for the latest smartphones..." onkeyup="maniMobilesSearch()">
+    <button><i class="fas fa-search"></i></button>
+     <div id="searchDropdown" class="search-results-dropdown"></div>
+</div>
+
+            <div class="action-icons">
+    <div id="auth-header-action">
+    <a href="login.html" class="icon-link"><i class="far fa-user"></i></a>
+</div>
+    
+    <a href="wishlist.html" class="icon-link wishlist-btn">
+        <i class="fa-regular fa-heart"></i>
+        <span class="badge" id="wishlist-count">0</span> 
+    </a>
+    
+    <a href="cart.html" class="icon-link cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="badge" id="cart-count">0</span> 
+    </a>
+    <div id="authModal" class="auth-modal-overlay" style="display: none;">
+    <div class="auth-modal-card">
+        <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+        <div class="modal-icon"><i class="fas fa-user-lock"></i></div>
+        <h2>Member Access Required</h2>
+        <p>To curate your luxury collection and manage your bag, please sign in to your Mani Mobiles account.</p>
+        <div class="auth-modal-btns">
+            <a href="login.html" class="btn-login-now">SIGN IN</a>
+            <a href="signup.html" class="btn-signup-now">CREATE ACCOUNT</a>
+        </div>
+    </div>
+</div>
+</div>
+
+        </div>
+    </div>
+    <nav class="navigation-menu">
+        <a href="index.html">Home</a>
+        <a href="collections.html" class="active">Collections</a>
+        <a href="about.html" >About Us</a>
+    </nav>
+</header>
+
+<body>
+<section class="product-details-section">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / <a href="brand-realme.html">Realme</a> / <span>Realme 15lite</span>
+        </div>
+        <div class="details-wrapper">
+            <div class="product-image-gallery">
+                <div class="main-img-card">
+                    <button class="wishlist-heart-btn" 
+                            data-id="realme-15lite-8-256" 
+                            data-name="Realme 15lite (8/256GB)" 
+                            data-price="₹18,999" 
+                            data-img="assets/images/realme15lite(8,256).png"
+                            onclick="handleWishlist(this, event)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <img src="assets/images/realme15lite(8,256).png" alt="Realme 15lite" id="mainProductImg">
+                </div>
+                <div class="thumbnail-group">
+                    <img src="assets/images/realme15lite(8,256).png" class="thumb-img active" onclick="changeImage(this.src)" alt="Front View">
+                    <img src="assets/images/realme15lite(8,256)-back.webp" class="thumb-img" onclick="changeImage(this.src)" alt="Back View">
+                    <img src="assets/images/realme15lite(8,256)-side.webp" class="thumb-img" onclick="changeImage(this.src)" alt="Side View">
+                </div>
+            </div>
+            <div class="product-info-box">
+                <span class="brand-badge">Slim & Fast</span>
+                <h1 class="product-main-title">Realme 15lite (8GB/256GB)</h1>
+                <div class="price-container">
+                    <span class="discount-price">₹18,999</span>
+                    <span class="original-price">₹21,999</span>
+                    <span class="save-tag">Save ₹3,000</span>
+                </div>
+                <div class="spec-highlights">
+                    <div class="spec-item"><i class="fa-solid fa-microchip"></i> <span>Dimensity 6100+</span></div>
+                    <div class="spec-item"><i class="fa-solid fa-database"></i> <span>256GB Storage</span></div>
+                    <div class="spec-item"><i class="fa-solid fa-mobile-screen"></i> <span>90Hz AMOLED</span></div>
+                </div>
+                <div class="purchase-actions">
+                    <button class="btn-add-cart" 
+                          data-id="realme-15lite-8-256" 
+                            data-name="Realme 15lite (8/256GB)" 
+                            data-price="₹18,999" 
+                            data-img="assets/images/realme15lite(8,256).png"
+                            onclick="addToCartGlobal(this)">
+                        Add to Cart
+                    </button>
+                    
+                    <button class="btn-buy-now" 
+                           data-id="realme-15lite-8-256" 
+                            data-name="Realme 15lite (8/256GB)" 
+                            data-price="₹18,999" 
+                            data-img="assets/images/realme15lite(8,256).png"
+                            onclick="buyNowGlobal(this)">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="info-tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'description')">Description</button>
+        <button class="tab-btn" onclick="openTab(event, 'specifications')">Specifications</button>
+    </div>
+    <div class="tab-content">
+        <div id="description" class="tab-pane active">
+            <div class="description-box">
+                <h3 class="detail-title">Lite in Weight, Heavy in Power</h3>
+                <p>The Realme 15lite features massive 256GB storage in an ultra-slim body. Its AMOLED display provides deep blacks and vivid colors for a premium movie-watching experience.</p>
+            </div>
+        </div>
+        <div id="specifications" class="tab-pane">
+            <table class="specs-table">
+                <tr><td class="spec-label">Processor</td><td class="spec-value">MediaTek Dimensity 6100+ 5G</td></tr>
+                <tr><td class="spec-label">RAM/ROM</td><td class="spec-value">8GB RAM | 256GB Storage</td></tr>
+                <tr><td class="spec-label">Battery</td><td class="spec-value">5000 mAh | 45W Charging</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<section class="related-products">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">YOU MAY ALSO <span class="gold-text">LIKE</span></h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="related-grid">
+            <div class="related-card">
+                <button class="wishlist-heart-btn" 
+                        data-id="realme-c73-6-128" 
+                        data-name="Realme c73 (6/128GB)" 
+                        data-price="₹11,999" 
+                        data-img="assets/images/realmec17(6,128).png" 
+                        onclick="handleWishlist(this, event)">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <a href="product-realme-c73.html">
+                    <div class="related-img"><img src="assets/images/realmec17(6,128).png" alt="Realme c73"></div>
+                    <div class="related-info"><h3>Realme c73 (6/128GB)</h3><p class="related-price">₹11,999</p></div>
+                </a>
+            </div>
+
+            <div class="related-card">
+                <button class="wishlist-heart-btn" 
+                        data-id="realme-15t-12-256" 
+                        data-name="Realme 15t (12/256GB)" 
+                        data-price="₹24,999" 
+                        data-img="assets/images/realme15t(12,256).png" 
+                        onclick="handleWishlist(this, event)">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <a href="product-realme-15t.html">
+                    <div class="related-img"><img src="assets/images/realme15t(12,256).png" alt="Realme 15t"></div>
+                    <div class="related-info"><h3>Realme 15t (12/256GB)</h3><p class="related-price">₹24,999</p></div>
+                </a>
+            </div>
+
+            <div class="related-card">
+                <button class="wishlist-heart-btn" 
+                        data-id="realme-16proplus-8-256" 
+                        data-name="Realme 16pro plus (8/256GB)" 
+                        data-price="₹35,999" 
+                        data-img="assets/images/realme16proplus(8,256).png" 
+                        onclick="handleWishlist(this, event)">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <a href="product-realme-16proplus.html">
+                    <div class="related-img"><img src="assets/images/realme16proplus(8,256).png" alt="Realme 16pro plus"></div>
+                    <div class="related-info"><h3>Realme 16pro plus (8/256GB)</h3><p class="related-price">₹35,999</p></div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="premium-footer">
+    <div class="footer-grid-container">
+        <div class="footer-column brand-info">
+            <div class="footer-logo-wrap">
+                <img src="assets/images/logob.jpg" alt="Mani Mobiles">
+                <span class="brand-name">MANI MOBILES</span>
+            </div>
+            <p>Your premier destination for luxury mobile technology and world-class service.</p>
+            <div class="social-links-row">
+                <a href="#" class="social-icon-circle"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fas fa-map-marker-alt"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h4>INFORMATION</h4>
+            <ul>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="about.html" class="active">Delivery Info</a></li>
+                <li><a href="about.html" class="active">Privacy Policy</a></li>
+                <li><a href="about.html" class="active">Terms & Conditions</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>Address Info</h4>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Address: #17, Municipality Vaniga Valagam, Dharmapuri - 636701.</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>Ph: +91 98426 77014, 70101 32033</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>Email: Manimobiles425@gmail.com</span>
+            </div>
+        </div>
+        <div class="payment-methods">
+            <span class="pay-label">SECURE PAYMENTS:</span>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI" class="pay-icon upi-white">
+        
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="pay-icon card-icon">
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-grid-container bottom-flex">
+            <p class="copyright-text">&copy; 2026 Mani Mobiles. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>

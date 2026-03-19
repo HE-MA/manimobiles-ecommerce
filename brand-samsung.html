@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    
+    <title>Mani Mobiles | Premium Smartphone Store</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="running-announcement-bar">
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+                <span>🎀 📱 MANI MOBILES: THE ULTIMATE DESTINATION FOR LUXURY TECHNOLOGY 📱 💯</span>
+            </div>
+            <button class="close-running-bar" onclick="this.parentElement.parentElement.style.display='none'">&times;</button>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="top-bar">
+            <div class="header-container">
+                <div class="logo-group">
+                    <a href="index.html">
+                        <img src="assets/images/logo.png" alt="MM Logo" class="brand-logo">
+                    </a>
+                    <span class="brand-name">Mani&nbsp; <span class="gold-text">Mobiles</span></span>
+                </div>
+                
+                <div class="search-wrapper">
+                    <input type="text" id="globalSearchInput" placeholder="Search for the latest smartphones..." onkeyup="maniMobilesSearch()">
+                    <button><i class="fas fa-search"></i></button>
+                    <div id="searchDropdown" class="search-results-dropdown"></div>
+                </div>
+
+                <div class="action-icons">
+                    <div id="auth-header-action">
+                        <a href="login.html" class="icon-link"><i class="far fa-user"></i></a>
+                    </div>
+                    
+                    <a href="wishlist.html" class="icon-link wishlist-btn">
+                        <i class="fa-regular fa-heart"></i>
+                        <span class="badge" id="wishlist-count">0</span> 
+                    </a>
+                    
+                    <a href="cart.html" class="icon-link cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cart-count">0</span> 
+                    </a>
+                    
+                    <div id="authModal" class="auth-modal-overlay" style="display: none;">
+                        <div class="auth-modal-card">
+                            <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+                            <div class="modal-icon"><i class="fas fa-user-lock"></i></div>
+                            <h2>Member Access Required</h2>
+                            <p>To curate your luxury collection and manage your bag, please sign in to your Mani Mobiles account.</p>
+                            <div class="auth-modal-btns">
+                                <a href="login.html" class="btn-login-now">SIGN IN</a>
+                                <a href="signup.html" class="btn-signup-now">CREATE ACCOUNT</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navigation-menu">
+            <a href="index.html">Home</a>
+            <a href="collections.html" class="active">Collections</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
+<section class="brand-showcase-section">
+    <div class="container">
+        <div class="header-box">
+            <h1>SAMSUNG: <span class="gold-text">Innovation at its Peak</span></h1>
+        </div>
+        <div class="product-listing-grid" id="brand-cloud-grid">
+            </div>
+    </div>
+</section>
+
+
+<footer class="premium-footer">
+    <div class="footer-grid-container">
+        <div class="footer-column brand-info">
+            <div class="footer-logo-wrap">
+                <img src="assets/images/logob.jpg" alt="Mani Mobiles">
+                <span class="brand-name">MANI MOBILES</span>
+            </div>
+            <p>Your premier destination for luxury mobile technology and world-class service.</p>
+            <div class="social-links-row">
+                <a href="#" class="social-icon-circle"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon-circle"><i class="fas fa-map-marker-alt"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h4>INFORMATION</h4>
+            <ul>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="about.html" class="active">Delivery Info</a></li>
+                <li><a href="about.html" class="active">Privacy Policy</a></li>
+                <li><a href="about.html" class="active">Terms & Conditions</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>Address Info</h4>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Address: #17, Municipality Vaniga Valagam, Dharmapuri - 636701.</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>Ph: +91 98426 77014, 70101 32033</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>Email: Manimobiles425@gmail.com</span>
+            </div>
+        </div>
+        <div class="payment-methods">
+            <span class="pay-label">SECURE PAYMENTS:</span>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI" class="pay-icon upi-white">
+        
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="pay-icon card-icon">
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-grid-container bottom-flex">
+            <p class="copyright-text">&copy; 2026 Mani Mobiles. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    // 1. Identify the brand and the grid
+    const BRAND_TO_TEST = "SAMSUNG"; 
+    const grid = document.getElementById('brand-cloud-grid');
+
+    if (!grid) return;
+
+    try {
+        // 2. Fetch the Oppo phones from the cloud
+        const snapshot = await db.collection(BRAND_TO_TEST).orderBy("timestamp", "desc").get();
+        
+        if (snapshot.empty) {
+            grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 50px;">Waiting for Cloud Sync... Check your Admin Dashboard.</p>`;
+            return;
+        }
+
+        let htmlContent = "";
+        
+        snapshot.forEach(doc => {
+            const p = doc.data();
+            
+            // Check if item is sold out (checks for boolean false or string "false")
+            const isSoldOut = p.inStock === false || p.inStock === "false";
+
+            htmlContent += `
+                <div class="product-item ${isSoldOut ? 'is-sold-out' : ''}">
+                    <button class="wishlist-heart-btn" 
+                            data-id="${doc.id}" data-name="${p.name}" 
+                            data-price="${p.price}" data-img="${p.img}"
+                            onclick="handleWishlist(this, event)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    
+                    <div class="img-holder" style="position: relative;">
+                        ${isSoldOut ? '<span class="sold-out-badge">SOLD OUT</span>' : ''}
+                        <img src="${p.img}" alt="${p.name}">
+                    </div>
+
+                    <div class="item-info">
+                        <h3>${p.name}</h3>
+                        <p class="price-line">
+                            ${p.price} 
+                            <span class="old-p">${p.oldPrice || ''}</span>
+                        </p>
+                        
+                        ${isSoldOut ? 
+                            '<span class="btn-view-now" style="background: #6b7280; cursor: not-allowed; opacity: 0.8;">OUT OF STOCK</span>' : 
+                            `<a href="product-details.html?id=${doc.id}&brand=${BRAND_TO_TEST}" class="btn-view-now">View Details</a>`
+                        }
+                    </div>
+                </div>`;
+        });
+
+        grid.innerHTML = htmlContent;
+
+        // Sync visual hearts and badges
+        if (typeof syncWishlistUI === "function") syncWishlistUI();
+        if (typeof updateGlobalBadges === "function") updateGlobalBadges();
+
+    } catch (e) {
+        console.error("Test Error:", e);
+        grid.innerHTML = `<p style="text-align: center; padding: 50px;">Error syncing with cloud. Please refresh.</p>`;
+    }
+});
+</script>
+
+</body>
+</html>

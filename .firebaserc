@@ -1,0 +1,16 @@
+{
+  "projects": {
+    "default": "mani-mobiles-store",
+    "official": "mani-mobiles-official"
+  },
+  "targets": {
+    "mani-mobiles25": {
+      "hosting": {
+        "main": [
+          "mani-mobiles2"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
